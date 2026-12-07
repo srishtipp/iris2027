@@ -9,7 +9,7 @@ const TeamPage: React.FC = () => {
       id: 1,
       name: 'Aditya Singh',
       role: 'Overall Coordinator',
-      image: '/images/team/Aditya Singh.webp',
+      image: '/images/team2027/Aditya Singh.webp',
       bio: 'Movies, Friends, and IRIS, thats all about life (till Finals).',
       social: {
         email: 'p25adityasingh@iimidr.ac.in',
@@ -22,7 +22,7 @@ const TeamPage: React.FC = () => {
       id: 2,
       name: 'Nikhil Tayade',
       role: 'Overall Coordinator',
-      image: '/images/team/Nikhil Tayade.webp',
+      image: '/images/team2027/Nikhil.webp',
       bio: 'Powered by spreadsheets, sponsorships, and last minute miracles.',
       social: {
         email: 'p25nikhilt@iimidr.ac.in',
@@ -35,7 +35,7 @@ const TeamPage: React.FC = () => {
       id: 3,
       name: 'Rohini Pal',
       role: 'Overall Coordinator',
-      image: '/images/team/Rohini Pal.webp',
+      image: '/images/team2027/Rohini Pal.webp',
       bio: 'IRIS runs on ideas,  I make sure they turn into reality!',
       social: {
         email: 'ph25rohinip@iimidr.ac.in',
@@ -53,7 +53,7 @@ const TeamPage: React.FC = () => {
       id: 4,
       name: 'Nihar Ranjan Parida',
       role: 'Corporate Relations & Partnerships',
-      image: '/images/team/Nihar Ranjan Parida.webp',
+      image: '/images/team2027/Nihar.webp',
       bio: 'Strategizing, organizing, and energizing IRIS. Leader with an engineer’s precision.',
       social: {
         email: 'p25niharp@iimidr.ac.in',
@@ -66,7 +66,7 @@ const TeamPage: React.FC = () => {
       id: 5,
       name: 'G Sharmada',
       role: 'Corporate Relations & Partnerships',
-      image: '/images/team/Sharmada - G.webp',
+      image: '/images/team2027/G Sharmada.webp',
       bio: 'Building Strategic Partnerships that Power IRIS.',
       social: {
         email: 'p24ruchitab@iimidr.ac.in',
@@ -79,7 +79,7 @@ const TeamPage: React.FC = () => {
       id: 6,
       name: 'Apoorva Jaiswal',
       role: 'Creatives & Designs',
-      image: '/images/team/Apoorva Jaiswal.webp',
+      image: '/images/team2027/Apoorva Jaiswal.webp',
       bio: 'Crafting the visual identity of the fest.',
       social: {
         email: 'p25apoorvaj@iimidr.ac.in',
@@ -92,7 +92,7 @@ const TeamPage: React.FC = () => {
       id: 7,
       name: 'Ashita CM',
       role: 'Creatives and Design',
-      image: '/images/team/Ashita Cm.webp',
+      image: '/images/team2027/Ashita Cm.webp',
       bio: 'Giving the fest its face, its flair, and its unforgettable first impression.',
       social: {
         email: 'p25ashitac@iimidr.ac.in',
@@ -105,7 +105,7 @@ const TeamPage: React.FC = () => {
       id: 8,
       name: 'Aditya Saini',
       role: 'Events & Guests',
-      image: '/images/team/Aditya Saini.webp',
+      image: '/images/team2027/Aditya Saini.webp',
       bio: 'We manage the magic (Events and Guests) of the fest ✨',
       social: {
         email: 'p25adityasaini@iimidr.ac.in',
@@ -118,7 +118,7 @@ const TeamPage: React.FC = () => {
       id: 9,
       name: 'Rimjhim Agrawal',
       role: 'Events and Guests',
-      image: '/images/team/Rimjhim Agrawal.webp',
+      image: '/images/team2027/Rimjhim Agrawal.webp',
       bio: 'We manage the magic (Events and Guests)of the fest ✨',
       social: {
         email: 'p25rimjhima@iimidr.ac.in',
@@ -131,7 +131,7 @@ const TeamPage: React.FC = () => {
       id: 10,
       name: 'V Rithesh',
       role: 'Events and Guests',
-      image: '/images/team/Rithesh V.webp',
+      image: '/images/team2027/Rithesh V.webp',
       bio: 'Knows what they’re doing… most of the time.',
       social: {
         email: 'p25ritheshv@iimidr.ac.in',
@@ -144,7 +144,7 @@ const TeamPage: React.FC = () => {
       id: 11,
       name: 'Avika',
       role: 'Finance',
-      image: '/images/team/Avika Dahlan.webp',
+      image: '/images/team2027/Avika Dahlan.webp',
       bio: 'Funding the fun, one approval at a time',
       social: {
         email: 'p25avikad@iimidr.ac.in',
@@ -157,7 +157,7 @@ const TeamPage: React.FC = () => {
       id: 12,
       name: 'Pranav Paresh Chaphekar',
       role: 'Finance',
-      image: '/images/team/Pranav Paresh Chaphekar.webp',
+      image: '/images/team2027/Pranav Paresh Chaphekar.webp',
       bio: 'Enabling every idea with financial clarity.',
       social: {
         email: 'p25pranavc@iimidr.ac.in',
@@ -170,7 +170,7 @@ const TeamPage: React.FC = () => {
       id: 13,
       name: 'Chinmay Kumar Mishra',
       role: 'Jagriti',
-      image: '/images/team/Chinmay Kumar Mishra.webp',
+      image: '/images/team2027/Chinmay Kumar Mishra.webp',
       bio: 'Leading the social responsibility initiatives.',
       social: {
         email: 'p25chinmaym@iimidr.ac.in',
@@ -183,7 +183,7 @@ const TeamPage: React.FC = () => {
       id: 14,
       name: 'Devanshee Kedia',
       role: 'Jagriti',
-      image: '/images/team/Devanshee Kedia.webp',
+      image: '/images/team2027/Devanshee Kedia.webp',
       bio: 'Leading the social responsibility initiatives.',
       social: {
         email: 'p25devansheek@iimidr.ac.in',
@@ -196,7 +196,7 @@ const TeamPage: React.FC = () => {
       id: 15,
       name: 'Arpita',
       role: 'Media & Marketing',
-      image: '/images/team/Arpita.webp',
+      image: '/images/team2027/Arpita.webp',
       bio: 'The architect behind the buzz, the voice behind the fest.',
       social: {
         email: 'p25arpita@iimidr.ac.in',
@@ -209,7 +209,7 @@ const TeamPage: React.FC = () => {
       id: 16,
       name: 'Sanchita Jaiswal ',
       role: 'Media & Marketing',
-      image: '/images/team/Sanchita Jaiswal.webp',
+      image: '/images/team2027/Sanchita Jaiswal.webp',
       bio: 'Communicating the narrative & essence of IRIS through Media & Marketing ',
       social: {
         email: 'p25sanchitaj@iimidr.ac.in',
@@ -222,7 +222,7 @@ const TeamPage: React.FC = () => {
       id: 17,
       name: 'Jyotisnata Pathak',
       role: 'Operations',
-      image: '/images/team/Jyotisnata Pathak.webp',
+      image: '/images/team2027/Jyotisnata Pathak.webp',
       bio: 'Facilitating effective on-ground execution.',
       social: {
         email: 'ph25jyotisnatap@iimidr.ac.in',
@@ -235,7 +235,7 @@ const TeamPage: React.FC = () => {
       id: 18,
       name: 'Lakshmi Hemakumar',
       role: 'Operations',
-      image: '/images/team/Lakshmi K Hemakumar.webp',
+      image: '/images/team2027/Lakshmi.webp',
       bio: 'Leading logistics and execution strategies to achieve operational excellence.',
       social: {
         email: 'p25lakshmih@iimidr.ac.in',
@@ -248,7 +248,7 @@ const TeamPage: React.FC = () => {
       id: 19,
       name: 'Rajan Mahajan',
       role: 'Operations',
-      image: '/images/team/Rajan Mahesh Mahajan.webp',
+      image: '/images/team2027/Rajan Mahesh Mahajan.webp',
       bio: 'Turning plans into operational precision on ground.',
       social: {
         email: 'p25rajanm@iimidr.ac.in',
@@ -261,7 +261,7 @@ const TeamPage: React.FC = () => {
       id: 20,
       name: 'Anushka Mitra',
       role: 'Participation & Hospitality',
-      image: '/images/team/Anushka Mitra.webp',
+      image: '/images/team2027/Anushka Mitra.webp',
       bio: 'Ensuring participants feel welcomed and have a comfortable, hassle-free stay',
       social: {
         email: 'p25anushkam@iimidr.ac.in',
@@ -274,7 +274,7 @@ const TeamPage: React.FC = () => {
       id: 21,
       name: 'Antra Diksha Khalkho',
       role: 'Participation & Hospitality',
-      image: '/images/team/Antra Diksha Khalkho.webp',
+      image: '/images/team2027/Antra Diksha Khalkho.webp',
       bio: 'Powered by Coffee and Creativity',
       social: {
         email: 'p25antrak@iimidr.ac.in',
@@ -287,7 +287,7 @@ const TeamPage: React.FC = () => {
       id: 22,
       name: 'Prem Kumar Udaypuria',
       role: 'Participation & Hospitality',
-      image: '/images/team/Prem Kumar Udaypuria.webp',
+      image: '/images/team2027/Prem Kumar Udaypuria.webp',
       bio: 'High-energy achiever who blends leadership, people skills, and relentless hustle to make things happen.',
       social: {
         email: 'p25premu@iimidr.ac.in',
@@ -300,7 +300,7 @@ const TeamPage: React.FC = () => {
       id: 23,
       name: 'Ishika Nayak',
       role: 'Pro Shows',
-      image: '/images/team/Ishika Nayak.webp',
+      image: '/images/team2027/Ishika Nayak.webp',
       bio: 'Orchestrating chaos into unforgettable nights.',
       social: {
         email: 'p25ishikan@iimidr.ac.in',
@@ -313,7 +313,7 @@ const TeamPage: React.FC = () => {
       id: 24,
       name: 'Vaishali Bhargava',
       role: 'Pro Shows',
-      image: '/images/team/Vaishali Bhargava .webp',
+      image: '/images/team2027/Vaishali.webp',
       bio: 'Curating unforgettable ProShows for IRIS 2027,from concept to crowd roaring execution ',
       social: {
         email: 'p25vaishalib@iimidr.ac.in',
@@ -326,7 +326,7 @@ const TeamPage: React.FC = () => {
       id: 25,
       name: 'Jerry John',
       role: 'Systems & IT',
-      image: '/images/team/Jerry J.webp',
+      image: '/images/team2027/Jerry J.webp',
       bio: 'Ensuring smooth Systems and data flows with IT and Infrastructure.',
       social: {
         email: 'p25jerryj@iimidr.ac.in',
@@ -339,7 +339,7 @@ const TeamPage: React.FC = () => {
       id: 26,
       name: 'Srishti Porwal',
       role: 'Systems & IT',
-      image: '/images/team/Srishti Porwal.webp',
+      image: '/images/team2027/Srishti Porwal.webp',
       bio: 'Architecting the digital backbone that brings Iris to life.',
       social: {
         email: 'p25srishtip@iimidr.ac.in',
