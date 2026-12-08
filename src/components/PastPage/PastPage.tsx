@@ -8,11 +8,7 @@ import { Linkedin, Instagram } from "lucide-react";
 export default function LandingPage() {
   const [scrollY, setScrollY] = useState(0);
 
-  const sponsorsRef = useRef<HTMLDivElement | null>(null);
   const starsRef = useRef<HTMLDivElement | null>(null);
-
-  const [isPaused, setIsPaused] = useState(false);
-  const rafRef = useRef<number | null>(null);
 
   const [isStarsPaused, setIsStarsPaused] = useState(false);
   const starsRafRef = useRef<number | null>(null);
@@ -48,47 +44,6 @@ export default function LandingPage() {
   const scrollToStart = (el: HTMLDivElement) => el.scrollTo({ left: 0, behavior: "smooth" });
   const scrollToEnd = (el: HTMLDivElement) =>
     el.scrollTo({ left: el.scrollWidth - el.clientWidth, behavior: "smooth" });
-
-  const handlePrev = () => {
-    const el = sponsorsRef.current;
-    if (!el) return;
-    if (el.scrollLeft <= 0) scrollToEnd(el);
-    else el.scrollBy({ left: -SCROLL_STEP, behavior: "smooth" });
-  };
-
-  const handleNext = () => {
-    const el = sponsorsRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (el.scrollLeft >= maxScroll - 1) scrollToStart(el);
-    else el.scrollBy({ left: SCROLL_STEP, behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    const el = sponsorsRef.current;
-    if (!el) return;
-
-    let last = performance.now();
-    const pixelsPerSecond = 80;
-
-    const tick = (now: number) => {
-      const dt = now - last;
-      last = now;
-
-      if (!isPaused && el.scrollWidth > el.clientWidth) {
-        el.scrollLeft += (pixelsPerSecond * dt) / 1000;
-        const maxScroll = el.scrollWidth - el.clientWidth;
-        if (el.scrollLeft >= maxScroll - 2) el.scrollLeft = 0;
-      }
-
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [isPaused, sponsors.length]);
 
   const handlePrevStars = () => {
     const el = starsRef.current;
@@ -267,7 +222,7 @@ export default function LandingPage() {
 
               
 {/* CHIEF GUEST */}
-<section className={styles.currentSpeakerSection}>
+<section id="chief-guest" className={styles.currentSpeakerSection}>
   <div className={styles.currentSpeakerWrapper}>
     <h2 className={styles.sectionTitle}>CHIEF GUEST</h2>
 
@@ -308,7 +263,7 @@ export default function LandingPage() {
 </section>
 
 {/* CURRENT SPEAKER */}
-<section className={styles.currentSpeakerSection}>
+<section id="speaker" className={styles.currentSpeakerSection}>
   <div className={styles.currentSpeakerWrapper}>
     <h2 className={styles.sectionTitle}>SPEAKER</h2>
 
@@ -354,7 +309,7 @@ export default function LandingPage() {
 </section>
 
 {/* JUDGES */}
-<section className={styles.judgesSection}>
+<section id="judges" className={styles.judgesSection}>
   <h2 className={styles.sectionTitle}>JUDGES</h2>
   <div className={styles.judgesGrid}>
     {/* Judge 1: Supply Chain Judge */}
@@ -433,7 +388,7 @@ export default function LandingPage() {
   </div>
 </section>
 
-<section className={styles.proShowsSection}>
+<section id="pro-shows" className={styles.proShowsSection}>
                 <h2 className={styles.sectionTitle}>PRO SHOWS</h2>
 
                 <div
@@ -505,61 +460,6 @@ export default function LandingPage() {
                 </div>
               </section>
 
-            {/* ASSOCIATIONS */}
-            <section className={styles.sponsorsSection}>
-              <h2 className={styles.sectionTitle}>ASSOCIATIONS</h2>
-
-              <div className={styles.sponsorsCarousel} onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
-                <button
-                  type="button"
-                  aria-label="Scroll sponsors left"
-                  className={`${styles.sponsorsArrow} ${styles.sponsorsArrowLeft}`}
-                  onClick={handlePrev}
-                >
-                  ‹
-                </button>
-
-                <div ref={sponsorsRef} className={styles.sponsorsGrid}>
-                  {sponsors.map((s, idx) => {
-                    const content = (
-                      <>
-                        <div className={styles.sponsorLogoContainer}>
-                            <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
-                        </div>
-                        <p className={styles.sponsorTitle}>{s.title}</p>
-                      </>
-                    );
-
-                    return s.link ? (
-                      <a
-                        key={`${s.alt}-${idx}`}
-                        href={s.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.sponsorItem}
-                        style={{ textDecoration: "none" }}
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <div key={`${s.alt}-${idx}`} className={styles.sponsorItem}>
-                        {content}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  aria-label="Scroll sponsors right"
-                  className={`${styles.sponsorsArrow} ${styles.sponsorsArrowRight}`}
-                  onClick={handleNext}
-                >
-                  ›
-                </button>
-              </div>
-            </section>
-
             {/* PAST GLIMPSES */}
             <section className={styles.glimpsesSection}>
               <h2 className={styles.sectionTitle}>PAST GLIMPSES</h2>
@@ -578,7 +478,7 @@ export default function LandingPage() {
             </section>
 
             {/* PAST STARS */}
-            <section className={styles.pastStarsSection}>
+            <section id="past-stars" className={styles.pastStarsSection}>
               <h2 className={styles.sectionTitle}>PAST STARS</h2>
 
               <div className={styles.starsMainRow}>
@@ -629,7 +529,7 @@ export default function LandingPage() {
             </section>
 
             {/* PAST SPEAKERS */}
-            <section className={styles.speakersSection}>
+            <section id="past-speakers" className={styles.speakersSection}>
               <h2 className={styles.sectionTitle}>PAST SPEAKERS</h2>
 
               <div className={styles.speakersGrid}>

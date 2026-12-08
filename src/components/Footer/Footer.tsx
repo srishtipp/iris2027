@@ -1,6 +1,7 @@
 import Logo from "@/components/Logo";
 import { socials, contactEmail, askUsUrl } from "@/lib/socials";
 import styles from "./Footer.module.css";
+import Link from "next/link";
 
 interface Contact {
   name: string;
@@ -37,6 +38,16 @@ const contactGroups: ContactGroup[] = [
       { name: "Prem Kumar Udaypuria", email: "p25premu@iimidr.ac.in", phone: "+91 6306179572" },
     ],
   },
+];
+
+const quickLinks = [
+  { label: "Chief Guest", href: "/past#chief-guest" },
+  { label: "Speaker", href: "/past#speaker" },
+  { label: "Judges", href: "/past#judges" },
+  { label: "Pro Shows", href: "/past#pro-shows" },
+  { label: "Campus Map", href: "/about#campus-map" },
+  { label: "Past Speakers", href: "/past#past-speakers" },
+  { label: "Past Stars", href: "/past#past-stars" },
 ];
 
 export default function Footer() {
@@ -82,6 +93,22 @@ export default function Footer() {
           ))}
         </div>
       </div>
+
+          <nav className={styles.quickLinks} aria-label="Quick links">
+            <h4 className={styles.quickLinksTitle}>QUICK LINKS</h4>
+            <div className={styles.quickLinksList}>
+              {quickLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={styles.quickLink}
+                  scroll
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
 
       <div className={styles.ask}>
         <span className={styles.askTitle}>Have any questions?</span>

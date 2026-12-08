@@ -119,6 +119,50 @@
   text-decoration: underline;
 }
 
+/* Quick links */
+.quickLinks {
+  max-width: 1050px;
+  margin: 2rem auto 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(240, 221, 180, 0.25);
+}
+
+.quickLinksTitle {
+  margin-bottom: 1rem;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.quickLinksList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.quickLink {
+  padding: 0.55rem 0.9rem;
+  color: var(--ink-soft);
+  background: rgba(42, 18, 56, 0.65);
+  border: 1px solid rgba(240, 221, 180, 0.2);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.quickLink:hover {
+  color: var(--cream);
+  background: var(--plum);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
 /* Question strip */
 .ask {
   max-width: 1050px;
