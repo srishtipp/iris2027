@@ -1,5 +1,5 @@
 import Logo from "@/components/Logo";
-import { socials, contactEmail, askUsUrl } from "@/lib/socials";
+import { socials } from "@/lib/socials";
 import styles from "./Footer.module.css";
 import Link from "next/link";
 
@@ -112,17 +112,20 @@ export default function Footer() {
 
       <div className={styles.ask}>
         <span className={styles.askTitle}>Have any questions?</span>
-        <a href={`mailto:${contactEmail}`} className={styles.askEmail}>
-          {contactEmail}
-        </a>
-        <a
-          href={askUsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.askBtn}
-        >
-          Ask us here
-        </a>
+        <div className={styles.askButtons}>
+          <a
+            href="mailto:corporaterelations-iris@iimidr.ac.in"
+            className={styles.askBtn}
+          >
+            For Corporates
+          </a>
+          <a
+            href="mailto:participation-iris@iimidr.ac.in"
+            className={styles.askBtn}
+          >
+            For Participants
+          </a>
+        </div>
       </div>
 
       <div className={styles.legal}>

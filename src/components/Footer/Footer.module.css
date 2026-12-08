@@ -1,15 +1,18 @@
-/* Purple footer — palette purple (#46205B) block with a scalloped top edge.
+/* Purple footer with a scalloped top edge.
    The scallops are cut with a mask, so whatever is above the footer shows through. */
 
 .footer {
-  --ink: #2a1238;        /* deep purple: strips, socials, button text */
-  --ink-soft: #e3d3f0;   /* light lilac: links */
-  --plum: #6d3a8c;       /* lighter purple: hover */
+  --ink: #2a1238;
+  --ink-soft: #e3d3f0;
+  --plum: #6d3a8c;
   --gold: #edc967;
   --cream: #f0ddb4;
+  --line: rgba(240, 221, 180, 0.22);
+  /* Plain font for emails and numbers, so digits are easy to read */
+  --readable: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   position: relative;
-  padding: 3.2rem 2rem 0;
+  padding: 3.5rem 2rem 0;
   color: #fcfcfc;
   background:
     radial-gradient(600px 200px at 15% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
@@ -29,41 +32,41 @@
 
 .top {
   display: grid;
-  grid-template-columns: 1.1fr 2.4fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
   gap: 2.5rem;
-  max-width: 1050px;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-/* Brand column */
+/* Brand */
 .logo {
   filter: drop-shadow(0 3px 10px rgba(240, 221, 180, 0.25));
 }
 
 .brand p {
-  margin: 0.9rem 0 1.1rem;
-  font-family: var(--font-paragraph, sans-serif);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: #e3d3f0;
   max-width: 30ch;
+  margin: 1rem 0 1.25rem;
+  font-family: var(--font-paragraph, sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
 }
 
 .socials {
   display: flex;
-  gap: 0.6rem;
   flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .socialIcon {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
   display: grid;
   place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: var(--ink);
   color: var(--cream);
-  border: 1px solid rgba(240, 221, 180, 0.3);
+  border: 1px solid var(--line);
   transition: background 0.25s ease, transform 0.25s ease;
 }
 
@@ -78,37 +81,41 @@
   transform: translateY(-3px);
 }
 
-/* Contact columns */
+/* Contacts: columns adjust to the screen width on their own */
 .contacts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 2rem 1.5rem;
 }
 
 .contactTitle {
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
   font-family: "Langar-Regular", serif;
+  font-size: 0.82rem;
   font-weight: 400;
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--gold);
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid rgba(240, 221, 180, 0.4);
 }
 
 .person {
-  margin-bottom: 0.8rem;
-  font-family: var(--font-paragraph, sans-serif);
+  margin-bottom: 1.1rem;
 }
 
 .person h5 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  font-size: 0.92rem;
 }
 
 .person a {
   display: block;
-  font-size: 0.82rem;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--readable);
+  font-size: 0.8rem;
+  line-height: 1.7;
   color: var(--ink-soft);
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -121,39 +128,41 @@
 
 /* Quick links */
 .quickLinks {
-  max-width: 1050px;
-  margin: 2rem auto 0;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(240, 221, 180, 0.25);
+  max-width: 1100px;
+  margin: 1.5rem auto 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
 
 .quickLinksTitle {
-  margin-bottom: 1rem;
-  color: var(--gold);
-  font-size: 0.9rem;
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
   font-weight: 400;
   letter-spacing: 0.1em;
+  color: var(--gold);
 }
 
 .quickLinksList {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.7rem;
 }
 
 .quickLink {
-  padding: 0.55rem 0.9rem;
-  color: var(--ink-soft);
-  background: rgba(42, 18, 56, 0.65);
-  border: 1px solid rgba(240, 221, 180, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
+  background: rgba(42, 18, 56, 0.65);
+  color: var(--ink-soft);
   font-size: 0.85rem;
   text-decoration: none;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .quickLink:hover {
@@ -163,41 +172,47 @@
   transform: translateY(-2px);
 }
 
-/* Question strip */
+/* Questions */
 .ask {
-  max-width: 1050px;
-  margin: 2rem auto 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  flex-wrap: wrap;
-  padding: 1rem 1.4rem;
-  border-radius: 14px;
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   background: var(--ink);
   color: var(--cream);
-  border: 1px solid rgba(240, 221, 180, 0.18);
+  text-align: center;
 }
 
 .askTitle {
   font-family: "Langar-Regular", serif;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
 }
 
-.askEmail {
-  color: var(--gold);
-  font-family: var(--font-paragraph, sans-serif);
-  font-size: 0.9rem;
+.askButtons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 200px));
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 .askBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
   background: var(--gold);
   color: var(--ink);
   font-family: var(--font-paragraph, sans-serif);
+  font-size: 0.9rem;
   font-weight: 600;
-  font-size: 0.82rem;
-  padding: 0.55rem 1.2rem;
-  border-radius: 999px;
   text-decoration: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -207,37 +222,75 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
-.ask a:focus-visible {
-  outline-color: var(--gold);
-}
-
 .legal {
-  margin-top: 1.8rem;
-  padding: 1rem;
-  text-align: center;
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
   font-family: var(--font-paragraph, sans-serif);
   font-size: 0.75rem;
-  color: #e3d3f0;
-  border-top: 1px solid rgba(240, 221, 180, 0.25);
+  line-height: 1.6;
+  text-align: center;
+  color: var(--ink-soft);
 }
 
-/* Responsive */
-@media (max-width: 860px) {
-  .footer {
-    padding: 2.6rem 1.2rem 0;
+/* Tablet */
+@media (max-width: 1000px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
   }
 
-  .top {
-    grid-template-columns: 1fr;
-    gap: 1.8rem;
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+}
+
+/* Phone */
+@media (max-width: 520px) {
+  .footer {
+    padding: 2.75rem 1.25rem 0;
   }
 
   .contacts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
   }
 
-  .ask {
-    flex-direction: column;
-    align-items: flex-start;
+  .person a {
+    margin: 0 auto;
   }
+
+  .quickLinksList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* An odd last link fills the whole row */
+  .quickLink:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .askButtons {
+    grid-template-columns: minmax(0, 280px);
+  }
+}
+/* Use the full screen width */
+.footer {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.top,
+.quickLinks,
+.ask,
+.legal {
+  max-width: none;
 }
