@@ -96,3 +96,12 @@ git rev-parse --short HEAD && npx next build
 - Systems & IT team — IRIS
 
 
+
+## Game page (`/game`)
+"Ascent to Zenith" is a small arcade game themed on IRIS 2027's ZENITH theme. It lives at `/game` and is linked as GAME in the main navigation, next to ABOUT.
+- `src/app/game/page.tsx`: route and page metadata
+- `src/components/GamePage/GamePage.tsx`: page layout, start / pause / game-over screens, best score (saved in `localStorage`), sharing
+- `src/components/GamePage/zenithEngine.ts`: the game itself, drawn on a `<canvas>` with no extra dependencies
+- `src/components/GamePage/GamePage.module.css`: styles
+
+Controls: arrow keys or A / D to steer, P or Esc to pause; on phones, hold the left or right half of the game. Difficulty, zone heights and colours are constants at the top of `zenithEngine.ts`.
