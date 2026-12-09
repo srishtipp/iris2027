@@ -1,0 +1,122 @@
+/* Full-screen loading animation: spinning gold and lilac rings, orbiting
+   sparkles and a softly pulsing logo. Sits above the nav until the page loads. */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.6rem;
+  background:
+    radial-gradient(600px 400px at 50% 40%, rgba(138, 79, 181, 0.35), transparent 70%),
+    linear-gradient(160deg, #2a1238, #14081d 70%);
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+  /* safety net: if scripts fail, the loader still fades away */
+  animation: loaderFailsafe 0.6s ease 8s forwards;
+}
+
+.loader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.ringOuter {
+  border-top-color: #edc967;
+  border-right-color: rgba(237, 201, 103, 0.25);
+  animation: loaderSpin 1.6s linear infinite;
+}
+
+.ringInner {
+  inset: 18px;
+  border-bottom-color: #cdb0e6;
+  border-left-color: rgba(205, 176, 230, 0.25);
+  animation: loaderSpin 2.4s linear infinite reverse;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  animation: loaderSpin 3.2s linear infinite;
+}
+
+.orbit i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 10px 3px rgba(237, 201, 103, 0.8);
+}
+
+.orbit i:nth-child(1) { top: -3px; left: calc(50% - 3px); }
+.orbit i:nth-child(2) { bottom: -3px; left: calc(50% - 3px); background: #f3c6ff; box-shadow: 0 0 10px 3px rgba(205, 176, 230, 0.8); }
+.orbit i:nth-child(3) { left: -3px; top: calc(50% - 3px); background: #f3c6ff; box-shadow: 0 0 10px 3px rgba(205, 176, 230, 0.8); }
+.orbit i:nth-child(4) { right: -3px; top: calc(50% - 3px); }
+
+.logo {
+  animation: loaderPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(237, 201, 103, 0.45));
+}
+
+.caption {
+  margin: 0;
+  font-family: "Langar-Regular", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  color: #f0ddb4;
+  animation: loaderFade 2s ease-in-out infinite;
+}
+
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+@keyframes loaderFade {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes loaderFailsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@media (max-width: 480px) {
+  .stage {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringOuter,
+  .ringInner,
+  .orbit,
+  .logo,
+  .caption {
+    animation: none;
+  }
+}

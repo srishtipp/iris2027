@@ -4,6 +4,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import PageLoader from "@/components/PageLoader/PageLoader";
 
 // Load custom fonts
 const saman = localFont({
@@ -72,9 +73,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/images/landing/27THEME.png" />
+        <link rel="preload" as="image" href="/images/landing/bg.webp" />
       </head>
       <body className={`${saman.variable} antialiased`}>
+        <PageLoader />
         <Navigation />
         <div id="root">{children}</div>
         <Footer />

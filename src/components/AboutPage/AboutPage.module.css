@@ -438,3 +438,20 @@
     font-size: 0.95rem;
   }
 }
+/* Same look as the Team page: sharp image, dimmed by a dark layer */
+.landingImage,
+.mobileMountains {
+  filter: none; /* removes the blur */
+}
+
+.backgroundBlur {
+  background: rgba(0, 0, 0, 0.45); /* was 0.65; raise to darken, lower to brighten */
+}
+
+.aboutHeading,
+.description,
+.statsContainer,
+.faqTitleBox,
+.faqItem {
+  background: rgba(28, 23, 20, 0.85);
+}

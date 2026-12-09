@@ -359,7 +359,7 @@ const TeamPage: React.FC = () => {
       <div className={styles.backgroundContainer}>
         <div className={styles.desktopBackground}>
           <img
-            src="/images/landing/27THEME.png"
+            src="/images/landing/bg.webp"
             alt="Team Background"
             className={styles.landingImage}
             loading="eager"
@@ -369,7 +369,7 @@ const TeamPage: React.FC = () => {
         </div>
         <div className={styles.mobileBackgroundContainer}>
           <img
-            src="/images/landing/27THEME_PORTRAIT.png"
+            src="/images/landing/bg.webp"
             alt="Team Background Mobile"
             className={styles.mobileMountains}
             loading="eager"

@@ -2174,3 +2174,81 @@
     scrollbar-width: none;
   }
 }
+
+/* Logo + countdown, stacked between the golden path and the arch */
+.heroCenter {
+  --hero-top: 30%;      /* logo starts just below the peak and golden path */
+  --hero-bottom: 22%;   /* countdown ends just above the arch */
+
+  position: absolute;
+  top: var(--hero-top);
+  bottom: var(--hero-bottom);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  width: min(92vw, 640px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 2vh, 20px);
+  animation: heroFadeIn 1s ease-in-out 0.5s both;
+}
+
+.heroLogo {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: min(72vw, 440px);   /* logo size */
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;   /* sits right above the countdown */
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 20px rgba(242, 221, 124, 0.3));
+}
+
+.heroCountdown {
+  flex: 0 0 auto;
+  zoom: 0.85;
+}
+
+@media (max-height: 800px) {
+  .heroCountdown { zoom: 0.8; }
+}
+
+@media (max-height: 680px) {
+  .heroCountdown { zoom: 0.7; }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Phones and tablets held upright */
+@media (orientation: portrait) {
+  .heroCenter {
+    --hero-top: 40%;      /* below the golden path, on the dark mountain */
+    --hero-bottom: 27%;   /* countdown ends just above the arch */
+    width: min(94vw, 560px);
+    gap: 10px;
+  }
+
+  .heroLogo {
+    width: min(62vw, 320px);
+    max-width: 100%;
+  }
+
+  .heroCountdown {
+    zoom: 0.85;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 800px) {
+  .heroCountdown { zoom: 0.75; }
+}
+
+@media (orientation: portrait) and (max-height: 680px) {
+  .heroCountdown { zoom: 0.65; }
+}

@@ -1,6 +1,7 @@
 import Logo from "@/components/Logo";
-import { socials, contactEmail, askUsUrl } from "@/lib/socials";
+import { socials, contactEmail } from "@/lib/socials";
 import styles from "./Footer.module.css";
+import Link from "next/link";
 
 interface Contact {
   name: string;
@@ -37,6 +38,16 @@ const contactGroups: ContactGroup[] = [
       { name: "Prem Kumar Udaypuria", email: "p25premu@iimidr.ac.in", phone: "+91 6306179572" },
     ],
   },
+];
+
+const quickLinks = [
+  { label: "Sponsors", href: "/sponsors" },
+  { label: "Campus Map", href: "/about#campus-map" },
+  { label: "Past Stars", href: "/past#past-stars" },
+  // TODO: confirm the FAQ link (assumed to be the FAQ section on the About page)
+  { label: "FAQ", href: "/about#faq" },
+  // TODO: confirm the correct link for IRIS Highlights
+  { label: "IRIS Highlights", href: "/past#highlights" },
 ];
 
 export default function Footer() {
@@ -88,15 +99,37 @@ export default function Footer() {
         <a href={`mailto:${contactEmail}`} className={styles.askEmail}>
           {contactEmail}
         </a>
-        <a
-          href={askUsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.askBtn}
-        >
-          Ask us here
-        </a>
+        <div className={styles.askButtons}>
+          <a
+            href="mailto:corporaterelations-iris@iimidr.ac.in"
+            className={styles.askBtn}
+          >
+            For Corporates
+          </a>
+          <a
+            href="mailto:participation-iris@iimidr.ac.in"
+            className={styles.askBtn}
+          >
+            For Participants
+          </a>
+        </div>
       </div>
+
+      <nav className={styles.quickLinks} aria-label="Quick links">
+        <h4 className={styles.quickLinksTitle}>QUICK LINKS</h4>
+        <div className={styles.quickLinksList}>
+          {quickLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={styles.quickLink}
+              scroll
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <div className={styles.legal}>
         <p>© IRIS 2027. All Rights Reserved. Made by Systems &amp; IT team, IRIS</p>

@@ -12,6 +12,11 @@ export function AboutHero() {
       aria-labelledby="about-hero-heading"
       className="relative min-h-[88vh] flex items-center justify-center px-6 pt-28 pb-16 overflow-hidden"
     >
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none bg-black/60 backdrop-blur-[6px]"
+        style={{ zIndex: -1 }}
+      />
       {/* Tasteful CSS Background using the official 6-color IRIS palette */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(70,32,91,0.65),_rgba(0,0,0,0)_70%)] pointer-events-none" />
       <div className="absolute top-20 right-10 w-80 h-80 rounded-full bg-iris-purple/20 blur-[110px] pointer-events-none" />

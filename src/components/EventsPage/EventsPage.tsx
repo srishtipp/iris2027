@@ -414,7 +414,7 @@ export default function EventsPage() {
       <div className={styles.backgroundContainer}>
         <div className={styles.desktopBackground}>
           <img
-            src="/images/landing/27THEME.png"
+            src="/images/landing/bg.webp"
             alt="IRIS background"
             className={styles.landingImage}
             style={{ transform: `translateY(${scrollY * 0.5}px)` }}
@@ -426,7 +426,7 @@ export default function EventsPage() {
 
         <div className={styles.mobileBackgroundContainer}>
           <img
-            src="/images/landing/27THEME_PORTRAIT.png"
+            src="/images/landing/bg.webp"
             alt="IRIS background mobile"
             className={styles.mobileMountains}
             loading="eager"

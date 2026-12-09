@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./LandingPage.module.css";
 import CountdownTimer from "./CountdownTimer";
 import { Linkedin, Instagram } from "lucide-react";
+import { sponsors } from "@/data/sponsors";
+import RegistrationToast from "./RegistrationToast";
+import ThemeSection from "./ThemeSection";
+import FestHeadline from "./FestHeadline";
 
 export default function LandingPage() {
   const [scrollY, setScrollY] = useState(0);
@@ -17,32 +21,6 @@ export default function LandingPage() {
   const [isStarsPaused, setIsStarsPaused] = useState(false);
   const starsRafRef = useRef<number | null>(null);
 
-  type Sponsor = {
-    src: string;
-    alt: string;
-    title: string;
-    link?: string;
-  };
-
-  const sponsors: Sponsor[] = [
-    { src: "/images/sponsors/s1_v2.png", alt: "HPCL", title: "Trinity Sponsor" },
-    { src: "/images/sponsors/s2.png", alt: "SBI", title: "Official Banking Partner" },
-    { src: "/images/sponsors/s15.png", alt: "Qoneqt", title: "Community Partner" },
-    { src: "/images/sponsors/s7.png", alt: "Safexpress", title: "Official Logistics Partner" },
-    { src: "/images/sponsors/s16.png", alt: "PNB", title: "Banking Partner" },
-    { src: "/images/sponsors/s12.png", alt: "Denver", title: "Official Fragrance Partner" },
-    { src: "/images/sponsors/s14.png", alt: "Abhibus", title: "Official Travel Partner", link: "https://www.abhibus.com/" },
-    { src: "/images/sponsors/s4.png", alt: "Unstop", title: "Platform Partner" },
-    { src: "/images/sponsors/s6.png", alt: "The Hindu", title: "Official Media Partner" },
-    { src: "/images/sponsors/s17.png", alt: "CBI", title: "Banking Partner" },
-    { src: "/images/sponsors/s5.png", alt: "Business Standard", title: "Official Media Partner" },
-    { src: "/images/sponsors/s8.png", alt: "SheKunj", title: "Community Partner" },
-    { src: "/images/sponsors/s13.png", alt: "Indorichatkare", title: "Social Media Partner" },
-    { src: "/images/sponsors/s18.png", alt: "Wham Energy", title: "Official Caffeine Partner" },
-    { src: "/images/sponsors/s19.png", alt: "A1 Photography", title: "Photography Partner" },
-    { src: "/images/sponsors/s10.png", alt: "Hillary Rhoda", title: "Official Makeup Partner" },
-    { src: "/images/sponsors/s9.png", alt: "Grant Thornton", title: "Partner" },
-  ];
 
   type Highlight = {
     src: string;
@@ -186,11 +164,12 @@ export default function LandingPage() {
 
   return (
     <div className={styles.wrapper}>
+      <RegistrationToast />
       {/* Fixed Parallax Background */}
       <div className={styles.backgroundContainer}>
         <div className={styles.desktopBackground}>
           <img
-            src="/images/landing/bg_ls_alt.png"
+            src="/images/landing/bg.webp"
             alt="Edo Mountains"
             className={styles.landingImage}
             style={{ transform: `translateY(${scrollY * 0.5}px)` }}
@@ -202,7 +181,7 @@ export default function LandingPage() {
 
         {/* <div className={styles.mobileBackgroundContainer}>
           <img
-            src="/images/landing/27THEME_PORTRAIT.png"
+            src="/images/landing/bg.webp"
             alt="Mountains"
             className={styles.mobileMountains}
             loading="eager"
@@ -211,18 +190,18 @@ export default function LandingPage() {
         </div> */}
 
         {/* Background IRIS logo — commented out: the nav bar already carries the logo. */}
-        <div className={styles.logoContainer}>
+        {/* Logo and countdown stacked between the golden path and the arch */}
+        <div className={styles.heroCenter}>
           <img
             src="/images/landing/irislogo.png"
-            alt="IRIS 2026"
-            className={styles.logo}
+            alt="IRIS 2027"
+            className={styles.heroLogo}
             loading="eager"
             decoding="async"
           />
-        </div>
-       
-       <div className={styles.countdownContainer}>
-          <CountdownTimer />
+          <div className={styles.heroCountdown}>
+            <CountdownTimer />
+          </div>
         </div>
       </div>   
       {/* Scrollable Content */}
@@ -232,8 +211,8 @@ export default function LandingPage() {
             <div className={styles.bottomOverlay}></div>
 
             {/* HERO BOTTOM BAR: highlights (left) + sponsors (right) */}
-            <div className={styles.heroBottomBar}>
-              {/* LEFT: HIGHLIGHTS */}
+            {/* <div className={styles.heroBottomBar}>
+              {/* LEFT: HIGHLIGHTS 
               <section className={styles.barPanel} aria-label="Highlights">
                 <h2 className={styles.barTitle}>Highlights</h2>
                 <div className={styles.marquee}>
@@ -264,7 +243,7 @@ export default function LandingPage() {
                 </div>
               </section>
 
-              {/* RIGHT: SPONSORS */}
+              {/* RIGHT: SPONSORS 
               <section className={styles.barPanel} aria-label="Sponsors">
                 <h2 className={styles.barTitle}>Sponsors</h2>
                 <div className={styles.marquee}>
@@ -310,8 +289,9 @@ export default function LandingPage() {
                   </div>
                 </div>
               </section>
-            </div>
-
+            </div> */}
+            <FestHeadline />
+            <ThemeSection />
             {/* FEST THEME */}
             {/* <div className={styles.irisThemeContainer}>
               <div className={styles.irisThemeWrapper}>
