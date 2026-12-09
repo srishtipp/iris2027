@@ -12,7 +12,7 @@
   --readable: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   position: relative;
-  padding: 3.5rem 2rem 0;
+  padding: 3.2rem 2rem 0;
   color: #fcfcfc;
   background:
     radial-gradient(600px 200px at 15% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
@@ -34,7 +34,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
   gap: 2.5rem;
-  max-width: 1100px;
+  max-width: 1050px;
   margin: 0 auto;
 }
 
@@ -81,7 +81,7 @@
   transform: translateY(-3px);
 }
 
-/* Contacts: columns adjust to the screen width on their own */
+/* Contacts */
 .contacts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -126,11 +126,68 @@
   text-decoration: underline;
 }
 
+/* Questions strip: title left, email centre, buttons right */
+.ask {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1050px;
+  margin: 2rem auto 0;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.askTitle {
+  font-family: "Langar-Regular", serif;
+  font-size: 1.05rem;
+}
+
+.askEmail {
+  color: var(--gold);
+  font-family: var(--font-paragraph, sans-serif);
+  font-size: 0.9rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.askButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.askBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-paragraph, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.askBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
 /* Quick links */
 .quickLinks {
-  max-width: 1100px;
-  margin: 1.5rem auto 0;
-  padding-top: 1.75rem;
+  max-width: 1050px;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--line);
   text-align: center;
 }
@@ -172,58 +229,8 @@
   transform: translateY(-2px);
 }
 
-/* Questions */
-.ask {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  max-width: 1100px;
-  margin: 2rem auto 0;
-  padding: 1.5rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--ink);
-  color: var(--cream);
-  text-align: center;
-}
-
-.askTitle {
-  font-family: "Langar-Regular", serif;
-  font-size: 1.15rem;
-}
-
-.askButtons {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 200px));
-  justify-content: center;
-  gap: 0.75rem;
-  width: 100%;
-}
-
-.askBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--ink);
-  font-family: var(--font-paragraph, sans-serif);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.askBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-}
-
 .legal {
-  max-width: 1100px;
+  max-width: 1050px;
   margin: 2rem auto 0;
   padding: 1.1rem 0;
   border-top: 1px solid var(--line);
@@ -235,10 +242,14 @@
 }
 
 /* Tablet */
-@media (max-width: 1000px) {
+@media (max-width: 860px) {
+  .footer {
+    padding: 2.6rem 1.2rem 0;
+  }
+
   .top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .brand {
@@ -251,14 +262,20 @@
   .socials {
     justify-content: center;
   }
+
+  .ask {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .askButtons {
+    justify-content: center;
+  }
 }
 
 /* Phone */
 @media (max-width: 520px) {
-  .footer {
-    padding: 2.75rem 1.25rem 0;
-  }
-
   .contacts {
     grid-template-columns: minmax(0, 1fr);
     text-align: center;
@@ -268,29 +285,15 @@
     margin: 0 auto;
   }
 
+  .askButtons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 280px;
+  }
+
   .quickLinksList {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  /* An odd last link fills the whole row */
-  .quickLink:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .askButtons {
-    grid-template-columns: minmax(0, 280px);
-  }
-}
-/* Use the full screen width */
-.footer {
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-.top,
-.quickLinks,
-.ask,
-.legal {
-  max-width: none;
 }

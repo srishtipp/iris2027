@@ -28,8 +28,8 @@
   --accent-gold: rgb(208, 176, 99);
   --brown-wood: #46205b;
 
---font-title: var(--font-tan-pearl), Georgia, serif;
---font-paragraph: var(--font-tan-pearl), Georgia, serif;
+--font-title: "Langar-Regular", serif;
+--font-paragraph: "Poppins", sans-serif;
 }
 
 /* Reset & Base */
@@ -40,12 +40,7 @@
 html, body { width: 100%; height: 100%; overflow-x: hidden; touch-action: manipulation; }
 body { background: var(--background); color: var(--foreground); font-family: var(--font-paragraph); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scrollbar-width: none; -ms-overflow-style: none; }
 
-body,
-body *,
-body *::before,
-body *::after {
-  font-family: var(--font-tan-pearl), Georgia, serif !important;
-}
+
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 0; height: 0; display: none; }

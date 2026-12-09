@@ -1,5 +1,5 @@
 import Logo from "@/components/Logo";
-import { socials } from "@/lib/socials";
+import { socials, contactEmail } from "@/lib/socials";
 import styles from "./Footer.module.css";
 import Link from "next/link";
 
@@ -41,13 +41,11 @@ const contactGroups: ContactGroup[] = [
 ];
 
 const quickLinks = [
-  { label: "Chief Guest", href: "/past#chief-guest" },
-  { label: "Speaker", href: "/past#speaker" },
-  { label: "Judges", href: "/past#judges" },
-  { label: "Pro Shows", href: "/past#pro-shows" },
+  { label: "Sponsors", href: "/sponsors" },
   { label: "Campus Map", href: "/about#campus-map" },
-  { label: "Past Speakers", href: "/past#past-speakers" },
   { label: "Past Stars", href: "/past#past-stars" },
+  // TODO: confirm the correct link for IRIS Highlights
+  { label: "IRIS Highlights", href: "/past#highlights" },
 ];
 
 export default function Footer() {
@@ -94,24 +92,11 @@ export default function Footer() {
         </div>
       </div>
 
-          <nav className={styles.quickLinks} aria-label="Quick links">
-            <h4 className={styles.quickLinksTitle}>QUICK LINKS</h4>
-            <div className={styles.quickLinksList}>
-              {quickLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={styles.quickLink}
-                  scroll
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </nav>
-
       <div className={styles.ask}>
         <span className={styles.askTitle}>Have any questions?</span>
+        <a href={`mailto:${contactEmail}`} className={styles.askEmail}>
+          {contactEmail}
+        </a>
         <div className={styles.askButtons}>
           <a
             href="mailto:corporaterelations-iris@iimidr.ac.in"
@@ -127,6 +112,22 @@ export default function Footer() {
           </a>
         </div>
       </div>
+
+      <nav className={styles.quickLinks} aria-label="Quick links">
+        <h4 className={styles.quickLinksTitle}>QUICK LINKS</h4>
+        <div className={styles.quickLinksList}>
+          {quickLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={styles.quickLink}
+              scroll
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <div className={styles.legal}>
         <p>© IRIS 2027. All Rights Reserved. Made by Systems &amp; IT team, IRIS</p>

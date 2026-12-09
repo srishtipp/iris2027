@@ -6,13 +6,10 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
 // Load custom fonts
-const tanPearl = localFont({
-  src: "../../public/fonts/TAN-Pearl-Regular.woff2",
-  variable: "--font-tan-pearl",
-  weight: "400",
-  style: "normal",
+const saman = localFont({
+  src: "../../public/fonts/Saman.ttf",
+  variable: "--font-saman",
   display: "swap",
-  fallback: ["Georgia", "serif"],
 });
 
 export const metadata: Metadata = {
@@ -77,7 +74,7 @@ export default function RootLayout({
       <head>
         <link rel="preload" as="image" href="/images/landing/27THEME.png" />
       </head>
-      <body className={`${tanPearl.variable} antialiased`}>
+      <body className={`${saman.variable} antialiased`}>
         <Navigation />
         <div id="root">{children}</div>
         <Footer />

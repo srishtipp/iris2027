@@ -207,8 +207,8 @@ export default function LandingPage() {
             <div className={styles.bottomOverlay}></div>
 
             {/* HERO BOTTOM BAR: highlights (left) + sponsors (right) */}
-            <div className={styles.heroBottomBar}>
-              {/* LEFT: HIGHLIGHTS */}
+            {/* <div className={styles.heroBottomBar}>
+              {/* LEFT: HIGHLIGHTS 
               <section className={styles.barPanel} aria-label="Highlights">
                 <h2 className={styles.barTitle}>Highlights</h2>
                 <div className={styles.marquee}>
@@ -239,7 +239,7 @@ export default function LandingPage() {
                 </div>
               </section>
 
-              {/* RIGHT: SPONSORS */}
+              {/* RIGHT: SPONSORS 
               <section className={styles.barPanel} aria-label="Sponsors">
                 <h2 className={styles.barTitle}>Sponsors</h2>
                 <div className={styles.marquee}>
@@ -285,7 +285,7 @@ export default function LandingPage() {
                   </div>
                 </div>
               </section>
-            </div>
+            </div> */}
 
             {/* FEST THEME */}
             {/* <div className={styles.irisThemeContainer}>
