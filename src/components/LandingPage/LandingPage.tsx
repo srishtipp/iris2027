@@ -5,6 +5,9 @@ import styles from "./LandingPage.module.css";
 import CountdownTimer from "./CountdownTimer";
 import { Linkedin, Instagram } from "lucide-react";
 import { sponsors } from "@/data/sponsors";
+import RegistrationToast from "./RegistrationToast";
+import ThemeSection from "./ThemeSection";
+import FestHeadline from "./FestHeadline";
 
 export default function LandingPage() {
   const [scrollY, setScrollY] = useState(0);
@@ -161,6 +164,7 @@ export default function LandingPage() {
 
   return (
     <div className={styles.wrapper}>
+      <RegistrationToast />
       {/* Fixed Parallax Background */}
       <div className={styles.backgroundContainer}>
         <div className={styles.desktopBackground}>
@@ -186,18 +190,18 @@ export default function LandingPage() {
         </div> */}
 
         {/* Background IRIS logo — commented out: the nav bar already carries the logo. */}
-        <div className={styles.logoContainer}>
+        {/* Logo and countdown stacked between the golden path and the arch */}
+        <div className={styles.heroCenter}>
           <img
             src="/images/landing/irislogo.png"
-            alt="IRIS 2026"
-            className={styles.logo}
+            alt="IRIS 2027"
+            className={styles.heroLogo}
             loading="eager"
             decoding="async"
           />
-        </div>
-       
-       <div className={styles.countdownContainer}>
-          <CountdownTimer />
+          <div className={styles.heroCountdown}>
+            <CountdownTimer />
+          </div>
         </div>
       </div>   
       {/* Scrollable Content */}
@@ -286,7 +290,8 @@ export default function LandingPage() {
                 </div>
               </section>
             </div> */}
-
+            <FestHeadline />
+            <ThemeSection />
             {/* FEST THEME */}
             {/* <div className={styles.irisThemeContainer}>
               <div className={styles.irisThemeWrapper}>

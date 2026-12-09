@@ -101,7 +101,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className={styles.faqSection}>
+      <div id="faq" className={styles.faqSection}>
         <div className={styles.faqTitleBox}>
           <h2 className={styles.faqTitle}>Frequently Asked Questions</h2>
         </div>
