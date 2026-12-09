@@ -44,6 +44,8 @@ const quickLinks = [
   { label: "Sponsors", href: "/sponsors" },
   { label: "Campus Map", href: "/about#campus-map" },
   { label: "Past Stars", href: "/past#past-stars" },
+  // TODO: confirm the FAQ link (assumed to be the FAQ section on the About page)
+  { label: "FAQ", href: "/about#faq" },
   // TODO: confirm the correct link for IRIS Highlights
   { label: "IRIS Highlights", href: "/past#highlights" },
 ];

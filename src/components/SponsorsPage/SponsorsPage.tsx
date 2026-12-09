@@ -7,7 +7,7 @@ export default function SponsorsPage() {
       <div className={styles.backgroundContainer} aria-hidden="true">
         <div className={styles.desktopBackground}>
           <img
-            src="/images/landing/27THEME.png"
+            src="/images/landing/bg.webp"
             alt=""
             className={styles.backgroundImage}
             loading="eager"
@@ -18,7 +18,7 @@ export default function SponsorsPage() {
 
         <div className={styles.mobileBackground}>
           <img
-            src="/images/landing/27THEME_PORTRAIT.png"
+            src="/images/landing/bg.webp"
             alt=""
             className={styles.backgroundImage}
             loading="eager"

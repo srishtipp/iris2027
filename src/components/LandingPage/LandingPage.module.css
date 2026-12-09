@@ -2174,3 +2174,25 @@
     scrollbar-width: none;
   }
 }
+
+.logo {
+  width: clamp(220px, 70vw, 320px);
+}
+
+@media (min-width: 769px) and (orientation: portrait) {
+  .logo {
+    width: clamp(320px, 55vw, 440px);
+  }
+}
+
+@media (min-width: 769px) and (orientation: landscape) {
+  .logo {
+    width: clamp(380px, 31vw, 470px);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .logo {
+    width: clamp(120px, 22vw, 200px);
+  }
+}

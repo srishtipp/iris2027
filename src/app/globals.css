@@ -159,3 +159,12 @@ html {
 [id] {
   scroll-margin-top: 6rem;
 }
+
+/* Site-wide background (same image as the landing page) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #14081d url("/images/landing/bg.webp") center / cover no-repeat;
+}

@@ -165,7 +165,7 @@ export default function LandingPage() {
       <div className={styles.backgroundContainer}>
         <div className={styles.desktopBackground}>
           <img
-            src="/images/landing/bg_ls_alt.png"
+            src="/images/landing/bg.webp"
             alt="Edo Mountains"
             className={styles.landingImage}
             style={{ transform: `translateY(${scrollY * 0.5}px)` }}
@@ -177,7 +177,7 @@ export default function LandingPage() {
 
         {/* <div className={styles.mobileBackgroundContainer}>
           <img
-            src="/images/landing/27THEME_PORTRAIT.png"
+            src="/images/landing/bg.webp"
             alt="Mountains"
             className={styles.mobileMountains}
             loading="eager"

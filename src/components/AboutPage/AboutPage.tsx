@@ -46,7 +46,7 @@ export default function AboutPage() {
       <div className={styles.backgroundContainer}>
         <div className={styles.desktopBackground}>
           <img
-            src="/images/landing/27THEME.png"
+            src="/images/landing/bg.webp"
             alt="Edo Mountains"
             className={styles.landingImage}
             style={{ transform: `translateY(${scrollY * 0.5}px) scale(1.05)` }}
@@ -58,7 +58,7 @@ export default function AboutPage() {
 
         <div className={styles.mobileBackgroundContainer}>
           <img
-            src="/images/landing/27THEME_PORTRAIT.png"
+            src="/images/landing/bg.webp"
             alt="IRIS background mobile"
             className={styles.mobileMountains}
             loading="eager"

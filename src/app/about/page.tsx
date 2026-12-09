@@ -22,14 +22,14 @@ export default function About() {
       {/* Fixed festival background with a translucent dark veil (same treatment as Events / Team / Past) */}
       <div aria-hidden="true" className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <img
-          src="/images/landing/27THEME.png"
+          src="/images/landing/bg.webp"
           alt=""
           className="hidden md:block absolute inset-0 h-full w-full object-cover blur-[6px] scale-105"
           loading="eager"
           decoding="async"
         />
         <img
-          src="/images/landing/27THEME_PORTRAIT.png"
+          src="/images/landing/bg.webp"
           alt=""
           className="md:hidden absolute inset-0 h-full w-full object-cover blur-[6px] scale-105"
           loading="eager"

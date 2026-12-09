@@ -18,6 +18,7 @@ const navLinks: NavLink[] = [
   { href: "/events", label: "EVENTS" },
   { href: "/past", label: "PAST" },
   { href: "/team", label: "TEAM" },
+  { href: "/about#campus-map", label: "MAP" },
   { href: "/about", label: "ABOUT" },
 ];
 
