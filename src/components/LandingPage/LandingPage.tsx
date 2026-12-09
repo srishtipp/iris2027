@@ -290,7 +290,7 @@ export default function LandingPage() {
                 </div>
               </section>
             </div> */}
-            <FestHeadline />
+            {/* <FestHeadline /> */}
             <ThemeSection />
             {/* FEST THEME */}
             {/* <div className={styles.irisThemeContainer}>

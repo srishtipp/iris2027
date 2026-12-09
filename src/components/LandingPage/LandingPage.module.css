@@ -4,6 +4,7 @@
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
+  margin-bottom: -10px;
 }
 
 /* Background Container with Parallax */
@@ -2178,7 +2179,7 @@
 /* Logo + countdown, stacked between the golden path and the arch */
 .heroCenter {
   --hero-top: 30%;      /* logo starts just below the peak and golden path */
-  --hero-bottom: 22%;   /* countdown ends just above the arch */
+  --hero-bottom: 25%;   /* countdown ends just above the arch */
 
   position: absolute;
   top: var(--hero-top);
@@ -2199,7 +2200,7 @@
 .heroLogo {
   flex: 0 1 auto;
   min-height: 0;
-  width: min(72vw, 440px);   /* logo size */
+  width: min(72vw, 350px);   /* logo size */
   height: auto;
   max-height: 100%;
   object-fit: contain;
@@ -2214,11 +2215,11 @@
 }
 
 @media (max-height: 800px) {
-  .heroCountdown { zoom: 0.8; }
+  .heroCountdown { zoom: 1.2; }
 }
 
 @media (max-height: 680px) {
-  .heroCountdown { zoom: 0.7; }
+  .heroCountdown { zoom: 1; }
 }
 
 @keyframes heroFadeIn {
@@ -2229,9 +2230,9 @@
 /* Phones and tablets held upright */
 @media (orientation: portrait) {
   .heroCenter {
-    --hero-top: 40%;      /* below the golden path, on the dark mountain */
-    --hero-bottom: 27%;   /* countdown ends just above the arch */
-    width: min(94vw, 560px);
+    --hero-top: 30%;      /* below the golden path, on the dark mountain */
+    --hero-bottom: 30%;   /* countdown ends just above the arch */
+    width: min(94vw, 600px);
     gap: 10px;
   }
 
@@ -2246,9 +2247,9 @@
 }
 
 @media (orientation: portrait) and (max-height: 800px) {
-  .heroCountdown { zoom: 0.75; }
+  .heroCountdown { zoom: 1; }
 }
 
 @media (orientation: portrait) and (max-height: 680px) {
-  .heroCountdown { zoom: 0.65; }
+  .heroCountdown { zoom: 1; }
 }

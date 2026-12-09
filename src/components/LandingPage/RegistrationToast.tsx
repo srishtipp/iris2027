@@ -43,7 +43,7 @@ export default function RegistrationToast() {
       aria-live="polite"
     >
       <span className={styles.dot} aria-hidden="true" />
-      <p className={styles.text}>Registrations have begun</p>
+      <p className={styles.text}>Registrations are now open!</p>
       <button
         type="button"
         className={styles.close}

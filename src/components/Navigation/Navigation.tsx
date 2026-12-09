@@ -20,7 +20,7 @@ const navLinks: NavLink[] = [
   { href: "/team", label: "TEAM" },
   { href: "/about#campus-map", label: "MAP" },
   { href: "/about", label: "ABOUT" },
-  { href: "/game", label: "GAME" },
+  { href: "/game", label: "ARCADE" },
 ];
 
 // Desktop: links split on either side of the centre logo

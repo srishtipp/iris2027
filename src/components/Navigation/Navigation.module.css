@@ -369,7 +369,7 @@
 
 /* Darker nav background */
 .crestBar {
-  background: linear-gradient(180deg, #1a0a24, #0f0617);
+  background: linear-gradient(180deg, #1a0a24, #0f06174b);
 }
 
 .crestBadge {
@@ -378,7 +378,7 @@
 
 @media (max-width: 768px) {
   .mobileBar {
-    background: rgba(15, 6, 23, 0.92);
+    /* background: rgba(15, 6, 23, 0.92); */
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--nav-edge);
