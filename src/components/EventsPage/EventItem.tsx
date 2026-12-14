@@ -1,12 +1,16 @@
-import { ArrowUpRight, CalendarDays, Users } from "lucide-react";
+import { ArrowUpRight, Trophy, Users } from "lucide-react";
 import styles from "./EventItem.module.css";
-import type { Event } from "./EventsPage";
+import type { Event } from "@/data/events2027";
 
 interface EventItemProps {
   event: Event;
 }
 
-const FESTIVAL_DATE = "15–17 Jan 2027";
+const prizeFormat = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
 
 export default function EventItem({ event }: EventItemProps) {
   const categoryClass = styles[event.category.toLowerCase()];
@@ -16,8 +20,8 @@ export default function EventItem({ event }: EventItemProps) {
       <div className={styles.imageWrapper}>
         <img
           src={event.image || "/images/irislogo_white.webp"}
-          alt={`${event.title} event poster`}
-          className={styles.eventImage}
+          alt={event.image ? `${event.title} event poster` : ""}
+          className={event.image ? styles.eventImage : `${styles.eventImage} ${styles.fallbackImage}`}
           loading="lazy"
           decoding="async"
         />
@@ -27,7 +31,7 @@ export default function EventItem({ event }: EventItemProps) {
       </div>
       <div className={styles.cardBody}>
         <h2 className={styles.title}>{event.title}</h2>
-        {event.link && (
+        {event.link ? (
           <a
             className={styles.eventLink}
             href={event.link}
@@ -37,19 +41,27 @@ export default function EventItem({ event }: EventItemProps) {
           >
             View event <ArrowUpRight size={16} aria-hidden="true" />
           </a>
-        )}
-        <div className={styles.eventDetails}>
-          <span className={styles.detail}>
-            <CalendarDays size={15} aria-hidden="true" />
-            <span>{event.date || FESTIVAL_DATE}</span>
+        ) : (
+          <span className={styles.registrationStatus}>
+            Registration link unavailable
           </span>
-          {event.teamSize && (
-            <span className={styles.detail}>
-              <Users size={15} aria-hidden="true" />
-              <span>{event.teamSize}</span>
-            </span>
-          )}
-        </div>
+        )}
+        {(event.prizePool !== undefined || event.teamSize) && (
+          <div className={styles.eventDetails}>
+            {event.prizePool !== undefined && (
+              <span className={styles.detail}>
+                <Trophy size={15} aria-hidden="true" />
+                <span>{prizeFormat.format(event.prizePool)} prize pool</span>
+              </span>
+            )}
+            {event.teamSize && (
+              <span className={styles.detail}>
+                <Users size={15} aria-hidden="true" />
+                <span>{event.teamSize}</span>
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );
