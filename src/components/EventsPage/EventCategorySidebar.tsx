@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { Event, EventCategory } from "./EventsPage";
+import type { Event, EventCategory } from "@/data/events2027";
 import styles from "./EventCategorySidebar.module.css";
 
 type CategoryFilter = EventCategory | "All";
@@ -17,6 +17,7 @@ const categories: { value: CategoryFilter; code: string; label: string }[] = [
   { value: "All", code: "A", label: "All events" },
   { value: "Flagship", code: "F", label: "Flagship" },
   { value: "Cultural", code: "C", label: "Cultural" },
+  { value: "Activity", code: "A", label: "Activities" },
   { value: "Sports", code: "S", label: "Sports" },
   { value: "Management", code: "M", label: "Management" },
 ];

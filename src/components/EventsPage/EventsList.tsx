@@ -2,7 +2,7 @@
 
 import styles from "./EventsList.module.css";
 import EventItem from "./EventItem";
-import type { Event } from "./EventsPage";
+import type { Event } from "@/data/events2027";
 
 interface EventsListProps {
   events: Event[];
